@@ -1,1 +1,3 @@
-Welcome to the farmhand wiki!
+- [[Basics]]
+- [[Configuration]]
+- [[Queues]]

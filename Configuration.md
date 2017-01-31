@@ -17,8 +17,6 @@ Farmhand supports a few ways of configuring your server.
 
 ## Clojure
 
-You can also configure Redis when you call `start-server` like this:
-
 ```clojure
 (start-server {:redis {:uri "redis://example.com?password=foobar"}})
 
@@ -32,8 +30,6 @@ You can also configure Redis when you call `start-server` like this:
 ```
 
 ## Environment Variables
-
-The following environment variables are available to configure Redis:
 
 - `FARMHAND_REDIS_URI`
 
@@ -63,7 +59,8 @@ By default, Farmhand reads jobs from a queue called `default`.
 
 # Workers
 
-You can tune the number of workers a Farmhand server uses. The default is 2.
+By default Farmhand uses 2 worker threads to process jobs, but you can change
+that when you start a server.
 
 ## Clojure
 

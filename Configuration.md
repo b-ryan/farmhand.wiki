@@ -1,73 +1,44 @@
 Here we discuss how to configure Farmhand, including Redis configuration and
 tuning the number of workers.
 
-Farmhand supports a few ways of configuring your server.
+- [Clojure](#clojure)
+- [Environment Variables](#environment-variables)
 
-- [Redis](#redis)
-  - [Clojure](#clojure)
-  - [Environment Variables](#environment-variables)
-- [Queues](#queues)
-  - [Clojure](#clojure-1)
-  - [Environment Variables](#environment-variables-1)
-- [Workers](#workers)
-  - [Clojure](#clojure-2)
-  - [Environment Variables](#environment-variables-2)
+# Clojure
 
-# Redis
-
-## Clojure
+The `start-server` function accepts an options map. These values have the
+highest precedence, so they can be used to override environment variables.
 
 ```clojure
-(start-server {:redis {:uri "redis://example.com?password=foobar"}})
+(start-server
+  {:redis {:uri "redis://example.com?password=foobar"
+           ;; OR
+           :host "example.com"
+           :port 6379
+           :timeout 2000
+           :password "foobar"
+           :database 0}
 
-;; or
+  ;; See the docs on "Queues" for more details. The default for :queues is
+  ;; [{:name "default"}]
+  :queues [{:name "queue-A"
+            :weight 2   ;; defaults to 1
+            :priority 2 ;; defaults to 1}]
 
-(start-server {:redis {:host "example.com"
-                       :port 6379
-                       :timeout 2000
-                       :password "foobar"
-                       :database 0}})
+  :num-workers 4 ;; defaults to 2})
 ```
 
-## Environment Variables
+# Environment Variables
 
-- `FARMHAND_REDIS_URI`
+There are also a number of environment variables available. These values take
+the lowest precedence.
 
-# Queues
-
-This section describes how you can define your queues when you start a server.
-There are more details on what all this means in [[Queues]].
-
-By default, Farmhand reads jobs from a queue called `default`.
-
-## Clojure
-
-```clojure
-(start-server {:queues [{:name "queue-1" :priority 1}
-                        {:name "queue-2" :priority 2}
-                        {:name "queue-3" :priority 2 :weight 2}]})
-```
-
-## Environment Variables
-
+- `FARMHAND_REDIS_URI` - Eg. `redis://localhost?password=foobar`
 - `FARMHAND_QUEUES_EDN` - An EDN map defining your queues. This variable
   ends up looking just like if you had passed the data within Clojure:
 
-  ```
+  ```bash
   export FARMHAND_QUEUES_EDN='[{:name "A"} {:name "B"}]'
   ```
 
-# Workers
-
-By default Farmhand uses 2 worker threads to process jobs, but you can change
-that when you start a server.
-
-## Clojure
-
-```clojure
-(start-server {:num-workers 4})
-```
-
-## Environment Variables
-
-- `FARMHAND_NUM_WORKERS`
+- `FARMHAND_NUM_WORKERS` - Eg. `4`

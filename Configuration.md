@@ -23,9 +23,11 @@ highest precedence, so they can be used to override environment variables.
   ;; [{:name "default"}]
   :queues [{:name "queue-A"
             :weight 2   ;; defaults to 1
-            :priority 2 ;; defaults to 1}]
+            :priority 2 ;; defaults to 1
+            }]
 
-  :num-workers 4 ;; defaults to 2})
+  :num-workers 4 ;; defaults to 2
+  })
 ```
 
 # Environment Variables

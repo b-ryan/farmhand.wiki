@@ -1,13 +1,40 @@
 Here we discuss how to configure Farmhand, including Redis configuration and
 tuning the number of workers.
 
-- [Clojure](#clojure)
 - [Environment Variables](#environment-variables)
+- [Classpath File](#classpath-file)
+- [Clojure](#clojure)
+
+# Environment Variables
+
+The first way to configure Farmhand is through environment variables. The
+following variables can be set:
+
+- `FARMHAND_REDIS_URI` - Eg. `redis://localhost?password=foobar`
+- `FARMHAND_QUEUES_EDN` - An EDN map defining your queues. This variable
+  ends up looking just like if you had passed the data within Clojure:
+
+  ```bash
+  export FARMHAND_QUEUES_EDN='[{:name "A"} {:name "B"}]'
+  ```
+
+  See [[Queues]] for more information on configuring queues.
+- `FARMHAND_NUM_WORKERS` - Eg. `4`
+
+# Classpath File
+
+The second way to configure Farmhand is for there to be a file on the classpath
+called `farmhand/config.edn`. These values will override any values set by
+environment variables. The contents of this file look just like the options map
+when you configure Farmhand via [Clojure](#clojure), so see that section for
+more details.
 
 # Clojure
 
-The `start-server` function accepts an options map. These values have the
-highest precedence, so they can be used to override environment variables.
+The final way to configure Farmhand is to give an options map to the
+`farmhand.core/start-server` function. These values have the highest
+precedence, so they can be used to override any values set via environment
+variables or the classpath file.
 
 ```clojure
 (start-server
@@ -29,18 +56,3 @@ highest precedence, so they can be used to override environment variables.
   :num-workers 4 ;; defaults to 2
   })
 ```
-
-# Environment Variables
-
-There are also a number of environment variables available. These values take
-the lowest precedence.
-
-- `FARMHAND_REDIS_URI` - Eg. `redis://localhost?password=foobar`
-- `FARMHAND_QUEUES_EDN` - An EDN map defining your queues. This variable
-  ends up looking just like if you had passed the data within Clojure:
-
-  ```bash
-  export FARMHAND_QUEUES_EDN='[{:name "A"} {:name "B"}]'
-  ```
-
-- `FARMHAND_NUM_WORKERS` - Eg. `4`

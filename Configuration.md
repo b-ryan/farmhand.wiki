@@ -11,6 +11,10 @@ The first way to configure Farmhand is through environment variables. The
 following variables can be set:
 
 - `FARMHAND_REDIS_URI` - Eg. `redis://localhost?password=foobar`
+- `FARMHAND_REDIS_HOST`
+- `FARMHAND_REDIS_PORT`
+- `FARMHAND_REDIS_PASSWORD`
+- `FARMHAND_REDIS_DATABASE` - Eg. `0`
 - `FARMHAND_QUEUES_EDN` - An EDN map defining your queues. This variable
   ends up looking just like if you had passed the data within Clojure:
 
@@ -26,8 +30,8 @@ following variables can be set:
 The second way to configure Farmhand is for there to be a file on the classpath
 called `farmhand/config.edn`. These values will override any values set by
 environment variables. The contents of this file look just like the options map
-when you configure Farmhand via [Clojure](#clojure), so see that section for
-more details.
+when you configure Farmhand via [Clojure](#clojure). See below for more
+details.
 
 # Clojure
 
@@ -42,7 +46,7 @@ variables or the classpath file.
            ;; OR
            :host "example.com"
            :port 6379
-           :timeout 2000
+           :timeout-ms 2000
            :password "foobar"
            :database 0}
 

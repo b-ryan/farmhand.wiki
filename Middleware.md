@@ -38,7 +38,7 @@ log how long each job takes to process:
 
 The entire job processing is customizable through middleware. The
 `default-handler` function in the
-[handler](https://github.com/b-ryan/farmhand/blob/master/src/farmhand/jobs.clj)
+[handler](https://github.com/b-ryan/farmhand/blob/master/src/farmhand/handler.clj)
 namespace puts together the basic functionality needed to handle jobs. But you
 are free make your own handler from scratch or by using the middleware in that
 namespace.

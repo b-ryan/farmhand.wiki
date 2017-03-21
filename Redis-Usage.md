@@ -10,15 +10,16 @@ what they do.
 
 Here are the basic keys:
 
-| key                    | type        | description                       |
-|------------------------|-------------|-----------------------------------|
-| farmhand:completed     | sorted\_set | all successful jobs               |
-| farmhand:dead          | sorted\_set | all failed jobs                   |
-| farmhand:inflight      | sorted\_set | all "in progress" jobs            |
-| farmhand:job:[job-id]  | hash        | job definition data (one per job) |
-| farmhand:queues        | set         | all queues                        |
-| farmhand:queue:[queue] | list        | the queue (one per queue)         |
-| farmhand:registries    | set         | all registries                    |
+| key                       | type        | description                       |
+|---------------------------|-------------|-----------------------------------|
+| farmhand:completed        | sorted\_set | all successful jobs               |
+| farmhand:dead             | sorted\_set | all failed jobs                   |
+| farmhand:inflight         | sorted\_set | all "in progress" jobs            |
+| farmhand:job:[job-id]     | hash        | job definition data (one per job) |
+| farmhand:queues           | set         | all queues                        |
+| farmhand:queue:[queue]    | list        | the queue (one per queue)         |
+| farmhand:registries       | set         | all registries                    |
+| farmhand:schedule:[queue] | sorted\_set | scheduled jobs                    |
 
 # Expirations
 

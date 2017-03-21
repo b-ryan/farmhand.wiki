@@ -51,3 +51,56 @@ would run in `1*3 = 3` hours, then `2*3 = 6` hours, then `4*3 = 12` hours, etc.
 `:delay-unit` determines the time unit applied to `2^N`. This can be any unit
 accepted by the `farmhand.core/run-in` function. See [[Scheduling]] for
 details.
+
+# Implementing your Own Retry Strategy
+
+If you need a more customized retry strategy, you can get it by implementing
+your own strategy. Farmhand uses a multimethod based on the `:strategy` key in
+the `:retry` map of the job. Here's what it looks like to make your own:
+
+```clojure
+(require '[farmhand.retry :refer [update-retry]])
+
+;; To retry the job, you just need to update the "retry" map and return the
+;; new map. In particular, you must set the :delay-time and :delay-unit keys.
+;; These keys are what determines when the next retry will happen.
+
+;; For example, the below strategy would cause jobs to retry in 10 hours,
+;; *forever*
+(defmethod update-retry "retry-10-hours-forever"
+  [{:keys [retry] :as job}]
+  (assoc retry
+         :delay-time 10
+         :delay-unit :hours))
+
+;; You can also set your own keys in the retry map in order to maintain
+;; internal state. So let's say you wanted to keep count of the number of
+;; failures
+(defmethod update-retry "retry-forever-with-counter"
+  [{:keys [retry] :as job}]
+  (let [num-failures (inc (get retry :num-failures 0))]
+    (assoc retry
+           :num-failures num-failures
+           :delay-time 10
+           :delay-unit :hours)))
+
+;; Now obviously you probably don't want jobs to retry forever. The way you
+;; stop retrying is to return nil when you're done. So let's say you wanted to
+;; retry up to 10 times
+(defmethod update-retry "retry-10-times"
+  [{:keys [retry] :as job}]
+  (let [num-failures (inc (get retry :num-failures 0))]
+    (when (< num-failures 10)
+      (assoc retry
+             :num-failures num-failures
+             :delay-time 10
+             :delay-unit :hours))))
+```
+
+Now you can use that retry by simply using the strategy's name in your
+`enqueue` call:
+
+```
+(require '[farmhand.core :refer [enqueue]])
+(enqueue {:fn-var #'job :retry {:strategy "retry-10-times"}})
+```

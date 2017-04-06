@@ -15,6 +15,7 @@ following variables can be set:
 - `FARMHAND_REDIS_PORT`
 - `FARMHAND_REDIS_PASSWORD`
 - `FARMHAND_REDIS_DATABASE` - Eg. `0`
+- `FARMHAND_REDIS_PREFIX` - Eg. `custom-redis-prefix:`
 - `FARMHAND_QUEUES_EDN` - An EDN map defining your queues. This variable
   ends up looking just like if you had passed the data within Clojure:
 

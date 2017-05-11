@@ -7,4 +7,4 @@ instructions for installing Farmhand and getting a basic server running.
 - [[Middleware]]
 - [[Scheduling]]
 - [[Retrying Jobs]]
-- [[Redis-Usage]]
+- [[Redis Usage]]

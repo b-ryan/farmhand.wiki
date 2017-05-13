@@ -33,7 +33,7 @@ For example, the first time the job fails, N=0 so the job will run again in
 There are several options you can give to customize this. Here is what your
 `enqueue` call would look like using all the default options:
 
-```
+```clojure
 (enqueue {:fn-var #'job :retry {:strategy :backoff
                                 :max-attempts 8
                                 :coefficient 1
@@ -98,7 +98,7 @@ the `:retry` map of the job. Here's what it looks like to make your own:
 Now you can use that retry by simply using the strategy's name in your
 `enqueue` call:
 
-```
+```clojure
 (require '[farmhand.core :refer [enqueue]])
 (enqueue {:fn-var #'job :retry {:strategy :retry-10-times}})
 ```

@@ -45,13 +45,10 @@ namespace.
 
 For example, let's say you are masochistic and want to have the processing
 function sleep for 5 seconds before saving it as completed or failed in Redis.
-In Farmhand version 0.8.0, the `default-handler` is defined as:
+In Farmhand version 0.9.0, the `default-handler` is defined as:
 
 ```clojure
-(def default-handler (-> execute-job
-                         wrap-exception-handler
-                         wrap-retry
-                         wrap-outer))
+(def default-handler (-> execute-job wrap-retry wrap-outer))
 ```
 
 You can re-implement this handler and put your sleep middleware in there before
@@ -68,7 +65,6 @@ You can re-implement this handler and put your sleep middleware in there before
 (require '[farmhand.handler :refer :all])
 
 (def my-handler (-> execute-job
-                    wrap-exception-handler
                     wrap-retry
                     wrap-sleep
                     wrap-outer))

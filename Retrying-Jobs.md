@@ -15,7 +15,7 @@ Getting your jobs to automatically retry is easy:
 ;; This is the normal way to enqueue (no retries):
 (enqueue {:fn-var #'job})
 ;; This is how you run with auto retries instead:
-(enqueue {:fn-var #'job :retry {:strategy "backoff"}})
+(enqueue {:fn-var #'job :retry {:strategy :backoff}})
 ```
 
 When your job throws an exception, it will be retried in about 1 hour. The
@@ -24,7 +24,7 @@ attempts (10 days) the job will be marked as failed.
 
 # Customizing Backoff Strategy
 
-As alluded to above, the "backoff" retry strategy uses an exponential backoff
+As alluded to above, the :backoff retry strategy uses an exponential backoff
 strategy for retries. For each attempt N, the job will next run in `2^N` hours.
 
 For example, the first time the job fails, N=0 so the job will run again in
@@ -34,7 +34,7 @@ There are several options you can give to customize this. Here is what your
 `enqueue` call would look like using all the default options:
 
 ```
-(enqueue {:fn-var #'job :retry {:strategy "backoff"
+(enqueue {:fn-var #'job :retry {:strategy :backoff
                                 :max-attempts 8
                                 :coefficient 1
                                 :delay-unit :hours})

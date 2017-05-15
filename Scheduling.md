@@ -1,7 +1,7 @@
 As of version 0.7.0, Farmhand supports scheduling jobs to run in the future.
 There are two ways to do this.
 
-**Warning** Farmhand will run your job in roughly around when you schedule it.
+**Warning** Farmhand will run your job roughly around when you schedule it.
 Note that Farmhand does its best to run scheduled jobs when you want them to,
 but needs to balance that with not overloading Redis or the JVM, so it's not an
 exact science. Suggestions on how to improve this are welcome!

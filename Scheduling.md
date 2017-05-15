@@ -7,6 +7,8 @@ so it's not an exact science. Currently your job may run as much as 15 seconds
 after the after the actual time it was scheduled. Suggestions on how to
 improve this are welcome!
 
+See these sections on the different ways to schedule your job:
+
 - [Relative to Now](#relative-to-now)
 - [Exact Time](#exact-time)
 

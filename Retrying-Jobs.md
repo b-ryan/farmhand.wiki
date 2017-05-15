@@ -46,7 +46,7 @@ run before being considered a failure.
 `:coefficient` is multiplied to `2^N` when determining when to
 schedule the next attempt. For example, if you made your `:coefficient` 3,
 instead of jobs running in 1 hour, then 2 hours, then 4 hours, etc. the jobs
-would run in `1*3 = 3` hours, then `2*3 = 6` hours, then `4*3 = 12` hours, etc.
+would run in `3*1 = 3` hours, then `3*2 = 6` hours, then `3*4 = 12` hours, etc.
 
 `:delay-unit` determines the time unit applied to `2^N`. This can be any unit
 accepted by the `farmhand.core/run-in` function. See [[Scheduling]] for

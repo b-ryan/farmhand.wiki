@@ -24,10 +24,10 @@ attempts (10 days) the job will be marked as failed.
 
 # Customizing Backoff Strategy
 
-As alluded to above, the :backoff retry strategy uses an exponential backoff
+As alluded to above, the `:backoff` retry strategy uses an exponential backoff
 strategy for retries. For each attempt N, the job will next run in `2^N` hours.
 
-For example, the first time the job fails, N=0 so the job will run again in
+For example, the first time the job fails, `N=0` so the job will run again in
 `2^0 = 1` hour.
 
 There are several options you can give to customize this. Here is what your

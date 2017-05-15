@@ -1,18 +1,19 @@
 As of version 0.7.0, Farmhand supports scheduling jobs to run in the future.
 There are two ways to do this.
 
-To schedule a job to run at a specific time:
+**Warning** Farmhand will run your job in roughly around when you schedule it.
+Note that Farmhand does its best to run scheduled jobs when you want them to,
+but needs to balance that with not overloading Redis or the JVM, so it's not an
+exact science. Suggestions on how to improve this are welcome!
 
-```clojure
-(require '[farmhand.core :refer [run-at]])
-(defn job [] "this is the job function")
-(def ten-minutes-in-milliseconds (* 1000 60 10))
-(def time-to-run-in-milliseconds (+ (System/currentTimeMillis) ten-minutes-in-milliseconds))
-(run-at {:fn-var #'job} time-to-run-in-milliseconds)
-```
+- [Relative to Now](#relative-to-now)
+- [Exact Time](#exact-time)
 
-Farmhand provides another function that can make scheduling easier in many
-cases:
+# Relative to Now
+
+Probably the most common way to schedule jobs is to ask for the job to be run
+at some relative to "now." You might want the job to run in 1 minute or 2
+hours, for example. This code shows how that works:
 
 ```clojure
 (require '[farmhand.core :refer [run-in]])
@@ -29,7 +30,21 @@ cases:
 ;;  :days
 ```
 
-That's it. Farmhand will run your job in roughly around when you scheduled it.
-Note that Farmhand does its best to run scheduled jobs when you want them to,
-but needs to balance that with not overloading Redis or the JVM. Currently it
-does this by sleeping 15 seconds between each check for scheduled jobs.
+Note that while `:milliseconds` and `:seconds` are options, Farmhand does not
+guarantee the job to run at that exact time (see notes at the top of this
+page).
+
+# Exact Time
+
+To schedule a job to run at a specific time, you need to provide a timestamp in
+milliseconds. But, see the notes at the top of this page - despite accepting
+the time in milliseconds, Farmhand makes no guarantee to run at the exact time
+given.
+
+```clojure
+(require '[farmhand.core :refer [run-at]])
+(defn job [] "this is the job function")
+(def ten-minutes-in-milliseconds (* 1000 60 10))
+(def time-to-run-in-milliseconds (+ (System/currentTimeMillis) ten-minutes-in-milliseconds))
+(run-at {:fn-var #'job} time-to-run-in-milliseconds)
+```
